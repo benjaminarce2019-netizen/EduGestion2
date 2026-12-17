@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1220">
+  <title>EduGestión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/estilos.css">
+</head>
+<body>
+<!-- Acá adentro edugestion.js dibuja cada pantalla -->
+<div id="raiz">
+  <p style="max-width:520px;margin:15vh auto;padding:0 20px">
+    EduGestión no pudo cargar. Este archivo necesita la carpeta <b>static</b> al lado:
+    copiá la carpeta EduGestion2 completa y, si está en un .zip, descomprimila antes de abrirlo.
+  </p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="card"><h2 id="mt">¿Eliminar?</h2><p id="mm" class="muted"></p>
+    <div class="btns"><button class="btn del" id="mok">Eliminar</button><button class="btn" id="mno">Cancelar</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="static/js/datos.js"></script>
+<script src="static/js/edugestion.js"></script>
+</body>
+</html>
