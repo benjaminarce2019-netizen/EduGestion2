@@ -1,3 +1,4 @@
+@font-face{font-family:Manrope;src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 /* EduGestión — estilos */
 /* VOICE: claro y administrativo, como una buena planilla escolar.
    IDEA: el libro de registro de la escuela, con una llave por persona.
@@ -161,7 +162,7 @@ button,.btn,nav a,.quick a,.seg button,.sw button{-webkit-user-select:none;user-
   .stack td.act form .btn{width:100%}
   .stack td.act .btn{min-height:42px;margin:0}
   .seg{display:flex;width:100%}
-  .seg button{flex:1;min-height:44px;padding:0 6px}
+  .seg button{flex:1 1 auto;min-width:0;min-height:44px;padding:0 4px;font-size:13px}
   .bar{grid-template-columns:minmax(0,70px) minmax(0,1fr) 40px}
   .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .modal{place-items:end center;padding:0}
@@ -175,3 +176,10 @@ button,.btn,nav a,.quick a,.seg button,.sw button{-webkit-user-select:none;user-
 nav a .sh,.rol{--acctxt:light-dark(var(--acc),color-mix(in srgb,var(--acc) 50%,#fff))}
 .rol{color:var(--acctxt)}
 @media(max-width:640px){nav a[aria-current=page] .sh{color:var(--acctxt)}}
+
+/* --- Validaciones --- */
+.falla{color:var(--a);font-size:13px;font-weight:600;line-height:1.35}
+[aria-invalid=true]{border-color:var(--a)}
+label{align-content:start}
+.revisar{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;color:var(--t);border:1px solid currentColor}
+.mas{width:100%;margin-top:12px}

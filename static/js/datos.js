@@ -85,19 +85,22 @@ function datosDeEjemplo() {
       asistencias.push({ alumno_id, fecha, estado });
     }));
 
-  const usuarios = [];
-  const agregar = (usuario, clave, rol, ref_id) => usuarios.push(
-    { id: usuarios.length + 1, usuario, hash: crearHash(clave), rol, ref_id, tema: '#1d5bd8', modo: 'auto' });
+  // Las tres contraseñas de prueba se calculan una sola vez
+  const usuarios = [], hash = { admin: crearHash('admin123'), profesor: crearHash('profe123'), alumno: crearHash('alumno123') };
+  const agregar = (usuario, rol, ref_id) => usuarios.push(
+    { id: usuarios.length + 1, usuario, hash: hash[rol], rol, ref_id, tema: '#1d5bd8', modo: 'auto' });
   const comoUsuario = (p) => `${p.nombre}.${p.apellido}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  agregar('admin', 'admin123', 'admin', null);
-  profesores.forEach((p) => agregar(comoUsuario(p), 'profe123', 'profesor', p.id));
-  alumnos.forEach((a) => agregar(comoUsuario(a), 'alumno123', 'alumno', a.id));
+  agregar('admin', 'admin', null);
+  profesores.forEach((p) => agregar(comoUsuario(p), 'profesor', p.id));
+  alumnos.forEach((a) => agregar(comoUsuario(a), 'alumno', a.id));
   return { usuarios, alumnos, profesores, materias, notas, asistencias };
 }
 
 // ------------------------------------------------------------ leer y guardar
 let memoria = null;          // respaldo por si el navegador bloquea localStorage
 let guardadoBloqueado = false;
+let ultimoTexto = null, ultimosDatos = null;   // evita volver a interpretar datos que no cambiaron
+const olvidarLectura = () => { ultimoTexto = null; };
 
 function datosValidos(d) {
   return !!d && TABLAS.every((t) => Array.isArray(d[t]) && d[t].every((f) => f && typeof f === 'object')) &&
@@ -114,8 +117,9 @@ function leerDatos() {
     try {
       const texto = localStorage.getItem(CLAVE_DATOS);
       if (texto) {
+        if (texto === ultimoTexto) return ultimosDatos;
         const d = JSON.parse(texto);
-        if (datosValidos(d)) return d;
+        if (datosValidos(d)) { ultimoTexto = texto; ultimosDatos = d; return d; }
         localStorage.setItem(`${CLAVE_DATOS}.roto`, texto);   // no se pierde: queda aparte
       }
     } catch (e) { if (!(e instanceof SyntaxError)) guardadoBloqueado = true; }
@@ -128,7 +132,10 @@ function leerDatos() {
 
 function guardarDatos(d) {
   try {
-    localStorage.setItem(CLAVE_DATOS, JSON.stringify(d));
+    const texto = JSON.stringify(d);
+    localStorage.setItem(CLAVE_DATOS, texto);
+    ultimoTexto = texto;
+    ultimosDatos = d;
     memoria = null;
     guardadoBloqueado = false;
   } catch {
